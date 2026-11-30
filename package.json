@@ -1,0 +1,1 @@
+{"name":"hackathon-demo-kit","version":"1.0.0","private":true,"type":"module","scripts":{"lint":"node --check site/app.js && node --check site/plan.js","test":"node --test","build":"node build.mjs"}}

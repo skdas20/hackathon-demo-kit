@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Plan, time, and rehearse a hackathon demo, then export a Markdown handoff. No sign-in.">
+<title>Hackathon Demo Kit</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body><main>
+<header><span class="overline">Demo rehearsal</span><h1>Make every minute count.</h1>
+<p>Plan a walkthrough your judges can follow, rehearse it against the clock, and save a fallback for when the live demo goes sideways.</p></header>
+<div class="workbench">
+<section class="panel" aria-labelledby="plan-heading">
+<h2 id="plan-heading">Your run of show</h2>
+<label for="project">Project name</label><input id="project" maxlength="100" placeholder="Example: Campus Repair Map">
+<div id="steps"></div>
+<label for="fallback">Fallback if the demo fails</label>
+<textarea id="fallback" rows="3" maxlength="1500" placeholder="Example: Open the saved screen recording and explain the same input and result."></textarea>
+</section>
+<section class="right" aria-labelledby="timer-heading">
+<div class="panel timer-panel">
+<h2 id="timer-heading">Rehearsal timer</h2>
+<output id="clock" aria-label="Time left">3:00</output>
+<p id="current" role="status">Ready to rehearse</p>
+<div class="buttons"><button id="start" type="button">Start rehearsal</button><button id="reset" class="secondary" type="button" disabled>Reset</button></div>
+</div>
+<div class="panel handoff"><h2>Share the plan</h2><p>Download the timing, talking points, and fallback as Markdown. Your plan stays in this browser until you export it.</p>
+<button id="export" type="button">Download Markdown</button><p id="feedback" role="status"></p></div>
+</section>
+</div>
+<footer><label><input id="credit-toggle" type="checkbox" checked> Show template credit</label><a id="credit" href="https://github.com/skdas20/hackathon-demo-kit">Built with hackathon-demo-kit by skdas20</a></footer>
+</main></body></html>

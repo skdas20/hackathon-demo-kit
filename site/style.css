@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#172947;--blue:#162b4d;--paper:#eef4fa;--border:#c3d3e5;--muted:#48617d}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.5 system-ui,sans-serif}
+main{max-width:72rem;margin:auto;padding:clamp(2rem,6vw,5rem) clamp(1.15rem,4vw,3rem) 2rem}
+header{padding:0 0 2.4rem}
+.overline{text-transform:uppercase;letter-spacing:.13em;font-size:.9rem;font-weight:750;color:#315c87}
+h1{font:normal clamp(2.8rem,7.5vw,5.8rem)/1 Georgia,serif;letter-spacing:-.06em;margin:.5rem 0 1rem}
+header p{max-width:36rem;color:var(--muted);margin:0;font-size:1.13rem}
+.workbench{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:1rem;align-items:start}
+.right{display:grid;gap:1rem}
+.panel{background:white;border:1px solid var(--border);border-radius:.9rem;padding:clamp(1rem,3vw,1.6rem)}
+h2{font:normal 1.7rem/1.18 Georgia,serif;margin:0 0 1rem}
+input:not([type=checkbox]),textarea{width:100%;font:inherit;background:#f9fcff;color:var(--ink);border:1px solid #a7bdd3;border-radius:.4rem;padding:.5rem .65rem;margin:.3rem 0 .75rem}
+textarea{resize:vertical}
+label{font-weight:650}
+fieldset{margin:.6rem 0 1rem;padding:.65rem 0 0;border:0;border-top:1px solid var(--border);display:grid;grid-template-columns:minmax(0,1fr) 5rem;gap:.6rem;align-items:start}
+legend{font-weight:750;padding:0 .6rem 0 0}
+fieldset label{font-size:.9rem}
+.timer-panel{background:var(--blue);color:white;border-color:var(--blue)}
+#clock{display:block;font-size:clamp(3.5rem,8vw,6rem);font-variant-numeric:tabular-nums;line-height:1.08;color:#d4f5ac;font-weight:750;letter-spacing:-.06em}
+#current{min-height:1.5rem}
+.buttons{display:flex;flex-wrap:wrap;gap:.6rem}
+button{font:inherit;font-weight:700;background:#d4f5ac;color:#142541;border:1px solid #8fb976;border-radius:.4rem;padding:.55rem .8rem;cursor:pointer}
+button.secondary{background:transparent;color:white;border-color:#acc5e3}
+button:disabled{opacity:.65;cursor:default}
+:focus-visible{outline:3px solid #386eab;outline-offset:3px}
+.timer-panel :focus-visible{outline-color:#d4f5ac}
+.handoff p,#feedback{color:var(--muted)}
+#feedback:empty{display:none}
+footer{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;margin-top:1.3rem;color:var(--muted)}
+a{color:#284f79}
+@media(max-width:47rem){.workbench{grid-template-columns:1fr}}
