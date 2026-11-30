@@ -30,3 +30,55 @@ button:disabled{opacity:.65;cursor:default}
 footer{display:flex;flex-wrap:wrap;gap:.8rem 1.5rem;justify-content:space-between;margin-top:1.3rem;color:var(--muted)}
 a{color:#284f79}
 @media(max-width:47rem){.workbench{grid-template-columns:1fr}}
+
+/* ── Print stylesheet: show plan legibly on A4 ─────────────────── */
+@media print {
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    font-size: 11pt;
+    line-height: 1.45;
+    color: #000;
+    background: #fff;
+  }
+  main {
+    max-width: 170mm;
+    margin: 0;
+    padding: 15mm 20mm;
+  }
+  header { display: none; }
+  .workbench {
+    display: block;
+  }
+  .timer-panel,
+  .handoff,
+  .buttons,
+  #feedback,
+  footer {
+    display: none;
+  }
+  .panel {
+    border: none;
+    border-radius: 0;
+    padding: 0 0 14pt;
+    background: none;
+    page-break-inside: avoid;
+  }
+  h2 { font-size: 14pt; margin-bottom: 6pt; }
+  label { font-size: 9pt; color: #444; }
+  #project { font-size: 16pt; font-weight: 700; border: none; padding: 0; margin-bottom: 12pt; }
+  #fallback {
+    font-size: 10pt;
+    color: #333;
+    white-space: pre-wrap;
+    word-break: break-word;
+    border: none;
+    padding: 0;
+    resize: none;
+    background: none;
+  }
+  #steps [data-step] { margin-bottom: 10pt; page-break-inside: avoid; }
+  #steps input { border: none; padding: 0; font: inherit; }
+  /* Always show credit in print even if hidden on screen */
+  footer { display: block; font-size: 8pt; color: #666; margin-top: 18pt; border-top: 1pt solid #ccc; padding-top: 6pt; }
+  footer a { color: #666; }
+}
