@@ -24,3 +24,22 @@ test('rejects missing or invalid time budgets', () => {
   for (const invalid of [NaN, 0, -1, 1.5, 901, '90']) assert.equal(validDuration(invalid), false);
   assert.equal(validDuration(1), true);
 });
+
+test('exports brackets, backslashes and heading text literally in the project and fallback', () => {
+  const output = exportPlan({
+    project: 'Plan [A] at C:\\demo\n## backup',
+    steps: defaults,
+    fallback: 'Open [clip] at C:\\recordings\r\n## next steps',
+    showCredit: false,
+  });
+
+  const lines = output.split('\n');
+  const heading = '# Plan \\[A\\] at C:\\\\demo \\#\\# backup';
+  assert.equal(lines[0], heading);
+  assert.deepEqual(lines.filter(line => line.startsWith('#')), [
+    heading,
+    '## Run of show',
+    '## Fallback',
+  ]);
+  assert.equal(lines.at(-2), 'Open \\[clip\\] at C:\\\\recordings \\#\\# next steps');
+});
